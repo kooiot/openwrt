@@ -657,13 +657,12 @@ out:
 
 static void wk2xxx_tx_chars(struct uart_port *port)
 {
-
-
 	struct wk2xxx_port *s = container_of(port,struct wk2xxx_port,port);
 	uint8_t fsr,tfcnt,dat[1],txbuf[256]={0};
 	int count,tx_count,i;
 	int len_tfcnt,len_limit,len_p=0;
 	len_limit=SPI_LEN_LIMIT;
+	unsigned char ch;
 #ifdef _DEBUG_WK_FUNCTION
 	printk(KERN_ALERT "%s!!-port:%ld;--in--\n", __func__,s->port.iobase);
 #endif
@@ -678,7 +677,7 @@ static void wk2xxx_tx_chars(struct uart_port *port)
 		goto out;
 	}
 
-	if(uart_circ_empty(&s->port.state->xmit) || uart_tx_stopped(&s->port))
+	if(kfifo_is_empty(&s->port.state->port.xmit_fifo) || uart_tx_stopped(&s->port))
 	{
 		goto out;
 
@@ -711,10 +710,10 @@ static void wk2xxx_tx_chars(struct uart_port *port)
 	i=0;
 	while(count)
 	{
-		if(uart_circ_empty(&s->port.state->xmit))
+		if (kfifo_is_empty(&s->port.state->port.xmit_fifo))
 			break;
-		txbuf[i]=s->port.state->xmit.buf[s->port.state->xmit.tail];
-		s->port.state->xmit.tail = (s->port.state->xmit.tail + 1) & (UART_XMIT_SIZE - 1);
+		if (!kfifo_get(&s->port.state->port.xmit_fifo, &ch))
+			txbuf[i] = ch;
 		s->port.icount.tx++;
 		i++;
 		count=count-1;
@@ -756,16 +755,17 @@ static void wk2xxx_tx_chars(struct uart_port *port)
 
 
 #ifdef _DEBUG_WK_VALUE
-	printk(KERN_ALERT "icount.tx:%d,xmit.head1:%d,xmit.tail:%d,UART_XMIT_SIZE::%lx,char:%x,fsr:0x%x,port = %ld\n",s->port.icount.tx,s->port.state->xmit.head,s->port.state->xmit.tail,UART_XMIT_SIZE,s->port.state->xmit.buf[s->port.state->xmit.tail],fsr,s->port.iobase);
+	kfifo_get(&s->port.state->port.xmit_fifo, &ch);
+	printk(KERN_ALERT "icount.tx:%d,xmit.head1:%d,xmit.tail:%d,UART_XMIT_SIZE::%lx,char:%x,fsr:0x%x,port = %ld\n",s->port.icount.tx,s->port.state->xmit.head,s->port.state->xmit.tail,UART_XMIT_SIZE,ch,fsr,s->port.iobase);
 #endif
 out:wk2xxx_read_slave_reg(s->spi_wk,s->port.iobase,WK2XXX_FSR,dat);
 	fsr = dat[0];
 	if(((fsr&WK2XXX_TDAT)==0)&&((fsr&WK2XXX_TBUSY)==0))
 	{
-		if (uart_circ_chars_pending(&s->port.state->xmit) < WAKEUP_CHARS)
+		if (kfifo_len(&s->port.state->port.xmit_fifo) < WAKEUP_CHARS)
 			uart_write_wakeup(&s->port); 
 
-		if (uart_circ_empty(&s->port.state->xmit))
+		if (kfifo_is_empty(&s->port.state->port.xmit_fifo))
 		{
 			wk2xxx_stop_tx(&s->port);
 		}
@@ -1243,7 +1243,7 @@ static int wk2xxx_startup(struct uart_port *port)//i
 		s->wk2xxx_hw_suspend(0);
 	msleep(50);
 
-	uart_circ_clear(&s->port.state->xmit);
+	kfifo_reset(&s->port.state->port.xmit_fifo);
 	wk2xxx_enable_ms(&s->port);
 
 	// request irq
