@@ -153,6 +153,7 @@ case $(board_name) in
 	kooiot,tlink-rk3506g-iot)
 		tlink_csq_leds_mixed
 		;;
+	kooiot,tlink-dly-m202-spinand|\
 	kooiot,tlink-dly-m304|\
 	kooiot,tlink-dly-m304-spinand)
 		tlink_csq_leds_single

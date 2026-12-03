@@ -28,6 +28,7 @@ platform_check_image() {
 	case "$(board_name)" in
 		"vanxoak,vx-hd-rk3506g-iot-spinand" |\
 		"vanxoak,vx-hd-rk3506g-m-iot-spinand" |\
+		"kooiot,tlink-dly-m202-spinand" |\
 		"kooiot,tlink-dly-m304" |\
 		"kooiot,tlink-dly-m304-spinand")
 			nand_do_platform_check "$(board_name)" "$1"
@@ -91,10 +92,13 @@ platform_pre_upgrade() {
 	case "$(board_name)" in
 		"vanxoak,vx-hd-rk3506g-iot-spinand"|\
 		"vanxoak,vx-hd-rk3506g-m-iot-spinand"|\
+		"kooiot,tlink-dly-m202-spinand" |\
 		"kooiot,tlink-dly-m304-spinand")
 			return 0
 			;;
 	esac
+
+	echo "board_name: $(board_name)"
 
 	case "$(rootfs_type)" in
 		"overlay")
@@ -111,6 +115,7 @@ platform_do_upgrade() {
 	case "$(board_name)" in
 		"vanxoak,vx-hd-rk3506g-iot-spinand"|\
 		"vanxoak,vx-hd-rk3506g-m-iot-spinand"|\
+		"kooiot,tlink-dly-m202-spinand" |\
 		"kooiot,tlink-dly-m304-spinand")
 			echo "Do SPI-NAND sysupgrade!!!"
 			CI_KERNPART="kernel"

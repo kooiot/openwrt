@@ -84,7 +84,9 @@ case "$(board_name)" in
 			NVMEM_PATH="/sys/bus/i2c/devices/3-0050/3-00501/nvmem"
 		fi
 		;;
+	"kooiot,tlink-dly-m304" |\
 	"kooiot,tlink-dly-m304-spinand" |\
+	"kooiot,tlink-dly-m202-spinand" |\
 	"vanxoak,vx-hd-rk3506g-iot-spinand" |\
 	"vanxoak,vx-hd-rk3506g-m-iot-spinand" )
 		fw_setenv sn ${PSN}

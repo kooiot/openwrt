@@ -222,7 +222,8 @@ define U-Boot/tlink-dly-m304-spinand
   NAME:=ThingsLink DLY-M304 (SPINAND)
   UENV:=nand
   BUILD_DEVICES:= \
-       kooiot_tlink-dly-m304-spinand
+       kooiot_tlink-dly-m304-spinand \
+       kooiot_tlink-dly-m202-spinand
 endef
 
 # RK3528 boards

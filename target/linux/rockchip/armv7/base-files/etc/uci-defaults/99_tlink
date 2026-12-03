@@ -226,6 +226,7 @@ case "$(board_name)" in
 "vanxoak,vx-hd-rk3506g-m-iot")
 	tlink_default
 	;;
+"kooiot,tlink-dly-m202-spinand"|\
 "kooiot,tlink-dly-m304-spinand"|\
 "vanxoak,vx-hd-rk3506g-iot-spinand"|\
 "vanxoak,vx-hd-rk3506g-m-iot-spinand")
