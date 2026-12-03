@@ -151,6 +151,11 @@ tlink_sd_default () {
 }
 
 tlink_tty_alias() {
+	if uci show tty-alias | grep -q "name='$1'"; then
+		echo "TTY-Alias $1 already exits!!!" > /dev/kmsg
+		return
+	fi
+
 	local item=$(uci add tty-alias serial)
 	uci batch <<EOF
 set tty-alias.$item.name='$1'
