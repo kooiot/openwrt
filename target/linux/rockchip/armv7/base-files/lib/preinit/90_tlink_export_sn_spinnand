@@ -7,7 +7,7 @@ do_kooiot_tlink_spinnand() {
 	"kooiot,tlink-dly-m304-spinand" |\
 	"vanxoak,vx-hd-rk3506g-iot-spinand" |\
 	"vanxoak,vx-hd-rk3506g-m-iot-spinand" )
-		do_export_product_sn_from_ubootenv
+		tlink_do_export_product_sn_from_ubootenv
 		;;
 	esac
 }
