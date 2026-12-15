@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/arch/arm/boot/dts/allwinner/sun8i-t113s-tlink-e2.dts
-@@ -0,0 +1,644 @@
+@@ -0,0 +1,646 @@
 +// SPDX-License-Identifier: (GPL-2.0+ or MIT)
 +// Copyright (C) 2024 Dirk Chang <dirk@kooiot.com>
 +
@@ -280,12 +280,14 @@
 +		shutdown-gpios = <&pio 6 14 GPIO_ACTIVE_HIGH>; /* PG14 */
 +		default-blocked;
 +	};
-+	/* 4G */
++
++	/* 4G 模组 RESET 共享 */
 +	wwan_rfkill: wwan-rfkill {
 +		compatible = "rfkill-gpio";
 +		label = "rfkill-wwan";
 +		radio-type = "wwan";
-+		gpios = <&pio 3 4 GPIO_ACTIVE_HIGH>; /* PD4 共享 pcie_reset GPIO */
++		reset-gpios = <&pio 3 4 GPIO_ACTIVE_HIGH>; /* PD4 共享 pcie_reset GPIO */
++		status = "disabled";
 +	};
 +
 +	clocks {
