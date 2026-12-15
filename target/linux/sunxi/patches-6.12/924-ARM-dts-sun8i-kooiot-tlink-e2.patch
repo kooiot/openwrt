@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/arch/arm/boot/dts/allwinner/sun8i-t113s-tlink-e2.dts
-@@ -0,0 +1,654 @@
+@@ -0,0 +1,644 @@
 +// SPDX-License-Identifier: (GPL-2.0+ or MIT)
 +// Copyright (C) 2024 Dirk Chang <dirk@kooiot.com>
 +
@@ -265,37 +265,27 @@
 +	};
 +
 +	/* WIFI USB 模组使能 */
-+	wifi_power: wifi-power {
-+		compatible = "regulator-fixed";
-+		regulator-name = "wifi-en";
-+		gpio = <&pio 6 13 GPIO_ACTIVE_HIGH>; /* PG13 */
-+		startup-delay-us = <1000000>;       /* 1s ( 700ms最少 )*/
-+		enable-active-high;
-+		regulator-boot-on;
-+		regulator-always-on;
-+	};
-+
-+	/* 用户空间控制：提供可写的 state 文件 */
-+	wifi_power_output: wifi-power-output {
-+		compatible = "regulator-output";
-+		vout-supply = <&wifi_power>;  /* 引用上面的稳压器 */
++	wlan_rfkill: wlan-rfkill {
++		compatible = "rfkill-gpio";
++		label = "rfkill-wlan";
++		radio-type = "wlan";
++		shutdown-gpios = <&pio 6 13 GPIO_ACTIVE_HIGH>; /* PG13 */
 +	};
 +
 +	/* 默认不开启 */
-+	bt_power: bt-power {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bt-en";
-+		gpio = <&pio 6 14 GPIO_ACTIVE_HIGH>; /* PG14 */
-+		startup-delay-us = <200000>;	/* 200ms */
-+		enable-active-high;
-+		// regulator-boot-on;
-+		// regulator-always-on;
++	bt_rfkill: bt-rfkill {
++		compatible = "rfkill-gpio";
++		label = "rfkill-bt";
++		radio-type = "bluetooth";
++		shutdown-gpios = <&pio 6 14 GPIO_ACTIVE_HIGH>; /* PG14 */
++		default-blocked;
 +	};
-+
-+	/* 用户空间控制：提供可写的 state 文件 */
-+	bt_power_output: bt-power-output {
-+		compatible = "regulator-output";
-+		vout-supply = <&bt_power>;  /* 引用上面的稳压器 */
++	/* 4G */
++	wwan_rfkill: wwan-rfkill {
++		compatible = "rfkill-gpio";
++		label = "rfkill-wwan";
++		radio-type = "wwan";
++		gpios = <&pio 3 4 GPIO_ACTIVE_HIGH>; /* PD4 共享 pcie_reset GPIO */
 +	};
 +
 +	clocks {
