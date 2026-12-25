@@ -489,28 +489,28 @@ define U-Boot/tlink_k2x
   BUILD_SUBTARGET:=cortexa7
   NAME:=ThingsLink K2x
   BUILD_DEVICES:=kooiot_tlink-k2x
-  UENV:=display
+  UENV:=a40i
 endef
 
 define U-Boot/tlink_k4a
   BUILD_SUBTARGET:=cortexa7
   NAME:=ThingsLink K4A
   BUILD_DEVICES:=kooiot_tlink-k4a
-  UENV:=display
+  UENV:=a40i
 endef
 
 define U-Boot/tlink_k4g
   BUILD_SUBTARGET:=cortexa7
   NAME:=ThingsLink K4G
   BUILD_DEVICES:=kooiot_tlink-k4g
-  UENV:=display
+  UENV:=a40i
 endef
 
 define U-Boot/tlink_m408
   BUILD_SUBTARGET:=cortexa7
   NAME:=ThingsLink M408
   BUILD_DEVICES:=kooiot_tlink-m408
-  UENV:=display
+  UENV:=a40i
 endef
 
 define U-Boot/tlink_m416
