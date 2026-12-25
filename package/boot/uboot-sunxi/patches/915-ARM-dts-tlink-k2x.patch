@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/configs/tlink_k2x_defconfig
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,42 @@
 +CONFIG_ARM=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_DEFAULT_DEVICE_TREE="sun8i-r40-tlink-k2x"
@@ -40,6 +40,9 @@
 +CONFIG_USB_OHCI_HCD=y
 +CONFIG_WDT=y
 +CONFIG_WDT_SUNXI=y
++CONFIG_HW_WATCHDOG=y
++CONFIG_WATCHDOG=y
++CONFIG_WATCHDOG_AUTOSTART=y
 --- /dev/null
 +++ b/arch/arm/dts/sun8i-r40-tlink-k2x.dts
 @@ -0,0 +1,290 @@

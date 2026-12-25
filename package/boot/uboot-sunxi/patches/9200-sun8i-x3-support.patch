@@ -49,7 +49,7 @@ diff -uNra a/arch/arm/include/asm/arch-sunxi/pwm.h b/arch/arm/include/asm/arch-s
 diff -uNra a/arch/arm/mach-sunxi/board.c b/arch/arm/mach-sunxi/board.c
 --- a/arch/arm/mach-sunxi/board.c	2021-12-08 11:00:23.745074609 +0800
 +++ b/arch/arm/mach-sunxi/board.c	2021-12-08 11:08:21.748198106 +0800
-@@ -118,6 +118,10 @@
+@@ -119,6 +119,10 @@ static int gpio_init(void)
  	sunxi_gpio_set_cfgpin(SUNXI_GPB(0), SUN8I_A33_GPB_UART0);
  	sunxi_gpio_set_cfgpin(SUNXI_GPB(1), SUN8I_A33_GPB_UART0);
  	sunxi_gpio_set_pull(SUNXI_GPB(1), SUNXI_GPIO_PULL_UP);

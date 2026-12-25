@@ -1,0 +1,92 @@
+--- a/arch/arm/mach-sunxi/board.c
++++ a/arch/arm/mach-sunxi/board.c
+@@ -39,6 +39,7 @@ struct fel_stash {
+ };
+ 
+ struct fel_stash fel_stash __section(".data");
++int wdt_init __section(".data");
+ 
+ #ifdef CONFIG_ARM64
+ #include <asm/armv8/mmu.h>
+@@ -492,10 +493,69 @@ u32 spl_mmc_boot_mode(struct mmc *mmc, c
+ 	return result;
+ }
+ 
++/*
++ * Enable the watchdog early in the SPL, covering DRAM init and the
++ * loading of U-Boot proper. The timeout value indexes the hardware
++ * timeout map: 0.5s * 2^n (0 = 0.5s, 1 = 1s, ..., 4 = 8s, 5 = 16s).
++ * The watchdog keeps running until U-Boot proper stops/restarts it
++ * through the sunxi_wdt driver, so keep the timeout generous.
++ */
++#if defined(CONFIG_MACH_SUN8I) || defined(CONFIG_MACH_SUN8I_R528)
++#define SUNXI_SPL_WDT_TIMEOUT_VAL	4	/* ~8s */
++
++static void sunxi_spl_wdt_start(void)
++{
++	wdt_init = 0;
++#if defined(CONFIG_MACH_SUN8I_R528)
++	/*
++	 * R528/T113 (GEN_NCAT2): WDT0 at TIMER_BASE + 0xA0, sun20i style,
++	 * writes to cfg/mode must carry the key 0x16aa0000.
++	 */
++	struct sunxi_wdog *wdog =
++		((struct sunxi_timer_reg *)SUNXI_TIMER_BASE)->wdog;
++	const u32 key = 0x16aa0000;
++
++	writel(key | WDT_CFG_RESET, &wdog->cfg);
++	writel(key | (SUNXI_SPL_WDT_TIMEOUT_VAL << 4) | WDT_MODE_EN,
++	       &wdog->mode);
++	writel(WDT_CTRL_KEY | WDT_CTRL_RESTART, &wdog->ctl);
++	wdt_init = 1;
++#elif defined(CONFIG_MACH_SUN8I_R40)
++	/*
++	 * R40: old sun4i style WDT at TIMER_BASE + 0x90, timeout
++	 * value shifted by 3.
++	 */
++	struct sunxi_wdog *wdog =
++		&((struct sunxi_timer_reg *)SUNXI_TIMER_BASE)->wdog;
++
++	writel(WDT_MODE_RESET_EN | (SUNXI_SPL_WDT_TIMEOUT_VAL << 3) |
++	       WDT_MODE_EN, &wdog->mode);
++	writel(WDT_CTRL_KEY | WDT_CTRL_RESTART, &wdog->ctl);
++	wdt_init = 1;
++#else
++	/*
++	 * A23/A33/X3/A83T/H3/H5/V3s (GEN_SUN6I): WDT0 at TIMER_BASE + 0xA0,
++	 * timeout value shifted by 4, no key required.
++	 */
++	struct sunxi_wdog *wdog =
++		((struct sunxi_timer_reg *)SUNXI_TIMER_BASE)->wdog;
++
++	writel(WDT_CFG_RESET, &wdog->cfg);
++	writel((SUNXI_SPL_WDT_TIMEOUT_VAL << 4) | WDT_MODE_EN, &wdog->mode);
++	writel(WDT_CTRL_KEY | WDT_CTRL_RESTART, &wdog->ctl);
++	wdt_init = 1;
++#endif
++}
++#endif
++
+ void board_init_f(ulong dummy)
+ {
+ 	sunxi_sram_init();
+ 
++#if defined(CONFIG_MACH_SUN8I) || defined(CONFIG_MACH_SUN8I_R528)
++	sunxi_spl_wdt_start();
++#endif
++
+ #if defined CONFIG_MACH_SUN6I || defined CONFIG_MACH_SUN8I_H3
+ 	/* Enable non-secure access to some peripherals */
+ 	tzpc_init();
+@@ -514,6 +574,11 @@ void board_init_f(ulong dummy)
+ 	i2c_init(CONFIG_SYS_I2C_SPEED, CONFIG_SYS_I2C_SLAVE);
+ #endif
+ 	sunxi_board_init();
++	if (wdt_init != 0) {
++		printf("watchdog enabled\n");
++	} else {
++		printf("watchdog not enabled\n");
++	}
+ }
+ #endif /* CONFIG_SPL_BUILD */
+ 
