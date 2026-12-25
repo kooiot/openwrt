@@ -11,7 +11,7 @@
  	sun8i-r40-tlink-nano-a40i.dtb \
 --- /dev/null
 +++ b/arch/arm/boot/dts/allwinner/sun8i-r40-tlink-k4x.dtsi
-@@ -0,0 +1,764 @@
+@@ -0,0 +1,768 @@
 +/*
 + * Copyright (C) 2024 Dirk Chang <dirk@kooiot.com>
 + *
@@ -775,6 +775,10 @@
 +	// usb1_id_det-gpios = <&pio 1 13 GPIO_ACTIVE_HIGH>; /* PB13 */
 +	usb1_vbus-supply = <&reg_usb_vcc5v0>;
 +	status = "okay";
++};
++
++&wdt {
++	sunxi,start-on-init;
 +};
 --- /dev/null
 +++ b/arch/arm/boot/dts/allwinner/sun8i-r40-tlink-k4a.dts
