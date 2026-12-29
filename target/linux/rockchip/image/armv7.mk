@@ -177,7 +177,7 @@ define Device/kooiot_tlink-dly-m304
     kmod-usb-serial kmod-usb-serial-option \
     kmod-usb-serial-ch341 kmod-usb-serial-ch343 \
     kmod-usb-serial-qualcomm kmod-usb-net-qmi-wwan \
-	kmod-usb-ch397 \
+	kmod-usb-net-ch397 \
     kmod-usb-net-cdc-eem kmod-usb-net-cdc-ether \
     kmod-usb-net-cdc-mbim kmod-usb-net-rndis \
     kmod-usb-xhci-pci kmod-i2c-fusb30x \
@@ -208,7 +208,7 @@ define Device/kooiot_tlink-dly-m304-spinand
     kmod-usb-serial kmod-usb-serial-option \
     kmod-usb-serial-ch341 kmod-usb-serial-ch343 \
     kmod-usb-serial-qualcomm kmod-usb-net-qmi-wwan \
-	kmod-usb-ch397 \
+	kmod-usb-net-ch397 \
     kmod-usb-net-cdc-eem kmod-usb-net-cdc-ether \
     kmod-usb-net-cdc-mbim kmod-usb-net-rndis \
     kmod-usb-xhci-pci kmod-i2c-fusb30x \
