@@ -799,15 +799,6 @@ diff --git a/drivers/pinctrl/pinctrl-rockchip.c b/drivers/pinctrl/pinctrl-rockch
 index 1f8c54fc2..7ba8e9d19 100644
 --- a/drivers/pinctrl/pinctrl-rockchip.c
 +++ b/drivers/pinctrl/pinctrl-rockchip.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Pinctrl driver for Rockchip SoCs
-- *
-+ * Copyright (c) 2020-2024 Rockchip Electronics Co., Ltd.
-  * Copyright (c) 2013 MundoReader S.L.
-  * Author: Heiko Stuebner <heiko@sntech.de>
-  *
 @@ -105,6 +105,29 @@
  		.pull_type[3] = pull3,					\
  	}
@@ -1292,9 +1283,9 @@ index 1f8c54fc2..7ba8e9d19 100644
 -	} else if (ctrl->type == RK3528 ||
 +	} else if (ctrl->type == RK3506 ||
 +		   ctrl->type == RK3528 ||
+ 		   ctrl->type == RK3562 ||
  		   ctrl->type == RK3568) {
  		rmask_bits = RK3568_DRV_BITS_PER_PIN;
- 		ret = (1 << (strength + 1)) - 1;
 @@ -2688,6 +3110,13 @@ static int rockchip_set_drive_perpin(struct rockchip_pin_bank *bank,
  	}
  

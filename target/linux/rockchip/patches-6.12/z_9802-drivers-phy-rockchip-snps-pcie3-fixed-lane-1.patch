@@ -1,6 +1,6 @@
 --- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
 +++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-@@ -21,6 +21,7 @@
+@@ -24,6 +24,7 @@
 
  /* Register for RK3568 */
  #define GRF_PCIE30PHY_CON1			0x4
@@ -8,7 +8,7 @@
  #define GRF_PCIE30PHY_CON6			0x18
  #define GRF_PCIE30PHY_CON9			0x24
  #define GRF_PCIE30PHY_DA_OCM			(BIT(15) | BIT(31))
-@@ -69,6 +70,10 @@ struct rockchip_p3phy_priv {
+@@ -72,6 +73,10 @@ struct rockchip_p3phy_priv {
  	u32 rx_cmn_refclk_mode[4];
  };
 
@@ -19,7 +19,7 @@
  struct rockchip_p3phy_ops {
  	int (*phy_init)(struct rockchip_p3phy_priv *priv);
  };
-@@ -97,7 +102,7 @@ static int rockchip_p3phy_rk3568_init(st
+@@ -100,7 +105,7 @@ static int rockchip_p3phy_rk3568_init(st
  {
  	struct phy *phy = priv->phy;
  	bool bifurcation = false;
@@ -28,7 +28,7 @@
  	u32 reg;
 
  	/* Deassert PCIe PMA output clamp mode */
-@@ -122,15 +127,35 @@ static int rockchip_p3phy_rk3568_init(st
+@@ -125,15 +130,35 @@ static int rockchip_p3phy_rk3568_init(st
  			     GRF_PCIE30PHY_WR_EN & ~RK3568_BIFURCATION_LANE_0_1);
  	}
 
@@ -42,7 +42,7 @@
  	ret = regmap_read_poll_timeout(priv->phy_grf,
  				       GRF_PCIE30PHY_STATUS0,
  				       reg, SRAM_INIT_DONE(reg),
- 				       0, 500);
+ 				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
 -	if (ret)
 +	if (ret) {
  		dev_err(&priv->phy->dev, "%s: lock failed 0x%x, check input refclk and power supply\n",
