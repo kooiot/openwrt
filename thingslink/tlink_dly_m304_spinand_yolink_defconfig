@@ -2,8 +2,6 @@ CONFIG_TARGET_rockchip=y
 CONFIG_TARGET_rockchip_armv7=y
 CONFIG_TARGET_rockchip_armv7_DEVICE_kooiot_tlink-dly-m304-spinand=y
 CONFIG_LUCI_LANG_zh_Hans=y
-# CONFIG_OPENSSL_ENGINE_BUILTIN is not set
-# CONFIG_OPENSSL_WITH_SM234 is not set
 # CONFIG_PACKAGE_freeioe is not set
 CONFIG_PACKAGE_ip6tables-nft=y
 CONFIG_PACKAGE_ipset=y
